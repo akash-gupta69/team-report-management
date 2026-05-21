@@ -61,7 +61,9 @@ exports.handler = async (event) => {
                 // Step 3c: Move S3 object from pending to processed prefix
                 // If the key starts with 'pending/', replace it with 'processed/'
                 let newKey = oldKey;
-                if (oldKey.startsWith('pending/')) {
+                if (oldKey.includes('/pending/')) {
+                    newKey = oldKey.replace('/pending/', '/processed/');
+                } else if (oldKey.startsWith('pending/')) {
                     newKey = oldKey.replace(/^pending\//, 'processed/');
                 } else {
                     newKey = `processed/${oldKey}`;
