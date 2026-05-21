@@ -1,0 +1,10 @@
+{
+  "name": "report-processor-lambda",
+  "version": "1.0.0",
+  "description": "AWS Lambda function to process uploaded reports from S3",
+  "main": "reportProcessor.js",
+  "dependencies": {
+    "aws-sdk": "^2.1693.0",
+    "pg": "^8.11.3"
+  }
+}
